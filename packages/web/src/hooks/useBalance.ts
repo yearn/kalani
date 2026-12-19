@@ -41,7 +41,7 @@ export function useBalance(options: { chainId?: number, token: EvmAddress, addre
   }), [chainId, address, query.data])
 
   const { data: prices } = usePrices(chainId, [options.token])
-  const price = useMemo(() => prices[0] ?? 0, [prices])
+  const price = useMemo(() => prices[options.token] ?? 0, [prices, options.token])
   const balanceUsd = useMemo(() => priced(parsed.data?.balance ?? 0n, parsed.data?.decimals ?? 18, price), [parsed, price])
 
   return { ...query, ...parsed.data, price, balanceUsd }
